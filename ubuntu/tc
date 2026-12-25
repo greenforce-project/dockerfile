@@ -1,4 +1,4 @@
-FROM ubuntu:22.04
+FROM ubuntu:latest
 LABEL maintainer "fadlyas07 <mhmmdfdlyas@proton.me>"
 
 ARG LC_ALL=C.UTF-8
@@ -37,18 +37,17 @@ RUN apt-get update -qqy && \
         help2man \
         hub \
         libcap-dev \
+        libclang-rt-dev \
         libelf-dev \
         libexpat1-dev \
         libgmp-dev \
         liblz4-dev \
-        liblz4-tool \
         liblzma-dev \
         libmpc-dev \
         libmpfr-dev \
         libncurses-dev \
         libssl-dev \
         libtool \
-        libz-dev \
         libzstd-dev \
         libxml2-dev \
         llvm \
