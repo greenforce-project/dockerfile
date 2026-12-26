@@ -82,9 +82,20 @@ RUN apt-get update -qqy && \
     rm -rf /var/lib/apt/lists/*
 
 # Add LLVM repository
-RUN ubuntu_codename=$(lsb_release -c | cut -f2) && \
-    wget -O - https://apt.llvm.org/llvm-snapshot.gpg.key | apt-key add - && \
-    add-apt-repository "deb http://apt.llvm.org/$ubuntu_codename/ llvm-toolchain-$ubuntu_codename main" && \
+RUN set -eux; \
+    . /etc/os-release; \
+    ubuntu_codename="${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}"; \
+    test -n "${ubuntu_codename}"; \
+    install -d -m 0755 /etc/apt/keyrings; \
+    wget -q https://apt.llvm.org/llvm-snapshot.gpg.key \
+        -O /tmp/llvm-snapshot.gpg.key; \
+    gpg --dearmor --yes \
+        -o /etc/apt/keyrings/apt.llvm.org.gpg \
+        /tmp/llvm-snapshot.gpg.key; \
+    chmod 0644 /etc/apt/keyrings/apt.llvm.org.gpg; \
+    rm -f /tmp/llvm-snapshot.gpg.key; \
+    echo "deb [signed-by=/etc/apt/keyrings/apt.llvm.org.gpg] https://apt.llvm.org/${ubuntu_codename}/ llvm-toolchain-${ubuntu_codename} main" \
+        > /etc/apt/sources.list.d/llvm.list; \
     apt-get update -qqy
 
 # Set global git configurations
